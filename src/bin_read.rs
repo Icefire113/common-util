@@ -108,6 +108,16 @@ pub fn read_string<R: BufRead>(reader: &mut R) -> Result<String, UtilReadError> 
     Ok(String::from_utf8(buff)?)
 }
 
+/// Reads a C style string from the reader, does not check for UTF8 validity
+/// and as such does not return a `String`, but rather a vec of bytes
+pub fn read_string_to_bytes(reader: &mut impl BufRead) -> Result<Vec<u8>, UtilReadError> {
+    let mut buff = vec![];
+    reader.read_until(0, &mut buff)?;
+    // drop null terminator
+    buff.pop();
+    Ok(buff)
+}
+
 /// Reads until a 2 byte pattern is read, returning the bytes read including the pattern
 pub fn read_until_bytes<R: Read + Seek>(
     reader: &mut R,
