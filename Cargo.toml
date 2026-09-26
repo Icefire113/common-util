@@ -4,7 +4,7 @@ version = "0.1.1"
 edition = "2024"
 
 [dependencies]
-thiserror = { version = "2.0.20", optional = true }
+thiserror = { version = "2.0.21", optional = true }
 
 [features]
 default = ["formatting", "bin_read"]
