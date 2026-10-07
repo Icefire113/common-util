@@ -1,4 +1,4 @@
-use common_util::formatting::BinaryHexSlice;
+use common_util::formatting::BinarySlice;
 use common_util::formatting::LowerCaseHexSlice;
 use common_util::formatting::UpperCaseHexSlice;
 
@@ -7,5 +7,5 @@ fn main() {
 
     println!("lower: {}", LowerCaseHexSlice(&bytes));
     println!("upper: {}", UpperCaseHexSlice(&bytes));
-    println!("bin:   {}", BinaryHexSlice(&bytes));
+    println!("bin:   {}", BinarySlice(&bytes));
 }
