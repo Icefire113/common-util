@@ -1,4 +1,5 @@
 use common_util::formatting::BinarySlice;
+use common_util::formatting::FileSize;
 use common_util::formatting::LowerCaseHexSlice;
 use common_util::formatting::UpperCaseHexSlice;
 
@@ -8,4 +9,7 @@ fn main() {
     println!("lower: {}", LowerCaseHexSlice(&bytes));
     println!("upper: {}", UpperCaseHexSlice(&bytes));
     println!("bin:   {}", BinarySlice(&bytes));
+
+    let size: FileSize = "1536KiB".parse().unwrap();
+    println!("size:  {} ({} bytes)", size, size.bytes());
 }

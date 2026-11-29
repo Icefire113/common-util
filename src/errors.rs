@@ -13,3 +13,18 @@ pub enum UtilReadError {
     #[error("Expected null terminator")]
     ExpectedNullTerminator,
 }
+
+#[derive(Debug, Error, PartialEq, Eq)]
+pub enum ParseFileSizeError {
+    #[error("Empty file size string")]
+    Empty,
+
+    #[error("Invalid file size suffix: {:?}", _0)]
+    InvalidSuffix(String),
+
+    #[error("Invalid file size number: {:?}", _0)]
+    InvalidNumber(String),
+
+    #[error("File size overflows u64: {:?}", _0)]
+    Overflow(String),
+}
